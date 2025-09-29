@@ -1,0 +1,137 @@
+/* Container */
+.register-container {
+  max-width: 400px;
+  margin: 80px auto;
+  padding: 30px 25px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1);
+  color: #333;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+/* Title */
+.register-container h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 26px;
+  font-weight: 600;
+  color: #222;
+}
+
+/* Form */
+/* .register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+} */
+
+/* Inputs */
+.register-form input {
+  padding: 12px 14px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.register-form input:focus {
+  border-color: #0056b3;
+  box-shadow: 0 0 5px rgba(0, 86, 179, 0.2);
+}
+
+/* Button */
+.register-form button {
+  padding: 12px;
+  background-color: #0056b3;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.register-form button:hover {
+  background-color: #004494;
+  box-shadow: 0 4px 12px rgba(0, 68, 148, 0.3);
+}
+
+/* Message */
+.register-message {
+  margin-top: 12px;
+  text-align: center;
+  font-weight: 500;
+  color: #d9534f; /* red for errors, backend message can override */
+}
+
+/* Password note */
+.password-note {
+  margin-top: 8px;
+  font-size: 13px;
+  text-align: center;
+  color: #555;
+}
+/* Success and error messages */
+.register-message.success {
+  color: #28a745; /* green for success */
+  background: rgba(40, 167, 69, 0.1);
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-align: center;
+  margin-top: 12px;
+}
+
+.register-message.error {
+  color: #d9534f; /* red for error */
+  background: rgba(217, 83, 79, 0.1);
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-align: center;
+  margin-top: 12px;
+}
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.input-group {
+  position: relative;
+  width: 100%;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 14px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  font-size: 16px;
+  transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+  border-color: #007bff;
+}
+
+.input-group label {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaa;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  background-color: white;
+  padding: 0 4px;
+}
+
+.input-group input:focus + label,
+.input-group label.filled {
+  top: -8px;
+  font-size: 12px;
+  color: #007bff;
+}

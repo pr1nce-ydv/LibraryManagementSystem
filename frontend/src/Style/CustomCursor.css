@@ -1,0 +1,20 @@
+.custom-cursor {
+  width: 15px;
+  height: 15px;
+  border: 5px solid #6366f1; /* violet */
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  transform: translate(-50%, -50%,);
+  transition: transform 0.15s ease, width 0.2s, height 0.2s;
+  z-index: 9999;
+  mix-blend-mode: difference; /* cool effect */
+}
+
+/* Hover state → bada ho jayega */
+.cursor-hover {
+  width: 15px;
+  height: 15px;
+  border: 4px solid #22c55e; /* green on hover */
+}
+

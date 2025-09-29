@@ -1,0 +1,204 @@
+/* Container */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1e3c72, #2a5298, #4ca1af);
+  padding: 20px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Welcome Text Animation */
+.welcome-text {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 30px;
+  font-family: "Merriweather", serif;
+  position: absolute;
+  top: 50px;
+  left: -100%;
+  animation: slideIn 3.3s ease-out forwards;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+}
+
+@keyframes slideIn {
+  0% { left: -100%; opacity: 0; }
+  70% { left: 50%; transform: translateX(-50%); opacity: 1; }
+  100% { left: 50%; transform: translateX(-50%); opacity: 1; }
+}
+
+/* Card */
+.login-card {
+  background: #fff;
+  padding: 40px 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  width: 100%;
+  max-width: 380px;
+  animation: fadeIn 1s ease-in-out;
+  z-index: 2;
+}
+
+/* Title */
+.login-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 25px;
+  text-align: center;
+  color: #333;
+}
+
+/* Floating Label Group */
+.input-group {
+  position: relative;
+  margin-bottom: 22px;
+}
+
+.login-input {
+  width: 100%;
+  padding: 14px 14px 14px 14px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.login-input:focus {
+  border-color: #2a5298;
+  box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.25);
+}
+
+/* Label */
+.input-label {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  transform: translateY(-50%);
+  color: #888;
+  font-size: 1rem;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  background: #fff;
+  padding: 0 5px;
+  border-radius: 5px;
+}
+
+.login-input:focus + .input-label,
+.login-input:not(:placeholder-shown) + .input-label {
+  top: -8px;
+  left: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #2a5298;
+}
+
+/* Button */
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  background: #2a5298;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-btn:hover {
+  background: #1e3c72;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(30, 60, 114, 0.3);
+}
+
+/* Password Group */
+.password-group {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  transform: translateY(-50%);
+  font-size: 1.1rem;
+  color: #666;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.password-toggle:hover {
+  color: #2a5298;
+}
+
+/* Message */
+.login-message {
+  margin-top: 15px;
+  color: #dc3545;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* Register link */
+.register-link {
+  margin-top: 20px;
+  font-size: 0.95rem;
+  text-align: center;
+  color: #555;
+}
+
+.register-link a {
+  color: #2a5298;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-link a:hover {
+  text-decoration: underline;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 30px 20px;
+    border-radius: 12px;
+  }
+  .login-title {
+    font-size: 1.5rem;
+  }
+  .welcome-text {
+    font-size: 1.5rem;
+    top: 30px;
+  }
+}
+
+/* Chrome, Edge, Safari */
+input[type="password"]::-webkit-credentials-auto-fill-button,
+input[type="password"]::-webkit-textfield-decoration-container,
+input[type="password"]::-webkit-clear-button,
+input[type="password"]::-webkit-inner-spin-button,
+input[type="password"]::-webkit-reveal {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
+/* Firefox */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none !important;
+}

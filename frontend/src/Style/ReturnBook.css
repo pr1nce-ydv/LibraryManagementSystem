@@ -1,0 +1,192 @@
+.book-return-container {
+  min-height: 100vh;
+  padding: 2rem;
+  background: linear-gradient(135deg, #e0e1e2 0%, #e0e2e3 100%);
+}
+
+.book-return-card {
+  max-width: 900px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 24px;
+  padding: 2rem 3rem 0.5rem 3rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+  border: 1px solid #4338ca;
+  position: relative;
+}
+
+.book-return-card h2 {
+  color: #be1616;
+  font-size: 2.2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 6px solid #4f46e5;
+  justify-content: space-between;
+}
+
+.book-return-card-title{
+  color: #4f46e5;
+  font-size: 2rem;
+}
+
+.search-bar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.search-bar input {
+  flex: 1;
+  padding: 1rem 1.2rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.search-bar input:focus {
+  border-color: #4f46e5;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+.search-bar button {
+  padding: 0 1.5rem;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+.search-bar button:hover {
+  background: #b82d2d;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.2);
+  transition: all 0.3s ease;
+}
+
+.details-section {
+  background: #f8fafc;
+  border-radius: 16px;
+  padding: 2rem;
+  margin-top: 2rem;
+  animation: fadeIn 0.5s ease-out;
+    /* box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); */
+    border: 0.5px dotted #4338ca;
+}
+
+.details-section h2 {
+  color: #2d3748;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.details-section p {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  margin-bottom: 1rem;
+  padding: 0.8rem;
+  border-radius: 8px;
+  background: white;
+}
+
+.details-section p strong {
+  color: #4a5568;
+}
+
+.fine-section {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  border-radius: 12px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  text-align: center;
+  background: #f7fafc;
+  border: 1px dashed #bb3c12;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 1.2rem;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.submit-btn:hover {
+  background: #4338ca;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.2);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .book-return-container {
+    padding: 1rem;
+  }
+
+  .book-return-card {
+    padding: 1.5rem;
+    margin: 0.5rem;
+  }
+
+  .book-return-card h1 {
+    font-size: 1.8rem;
+  }
+
+  .search-bar {
+    flex-direction: column;
+  }
+
+  .details-section p {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .book-return-card h1 {
+    font-size: 1.5rem;
+  }
+
+  .details-section {
+    padding: 1rem;
+  }
+
+  .details-section h2 {
+    font-size: 1.3rem;
+  }
+
+  .fine-section {
+    padding: 1rem;
+    font-size: 1.1rem;
+  }
+}

@@ -1,0 +1,240 @@
+/* ===== Container ===== */
+.Book-form-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  background: linear-gradient(135deg, #e0e1e2 0%, #e0e2e3 100%);
+  min-height: 100vh;
+}
+
+/* ===== Card ===== */
+.Book-form-card {
+  position: relative;
+  background: #fff;
+  padding: 35px;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+  max-width: 1150px;
+  width: 100%;
+  animation: fadeIn 0.5s ease-in-out;
+  border: 2px solid #2563eb; /* blue border */
+}
+
+.Book-form-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #f59e0b;
+  border-left: 6px solid #2563eb;
+  padding-left: 10px;
+  justify-content:space-between;
+  /* position: relative; */
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Layout ===== */
+.Book-form-content {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* ===== LEFT: Photo Upload ===== */
+.Book-image-upload-section {
+  flex: 1;
+  min-width: 250px;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 20px;
+  border-radius: 20px;
+  background: #fef3c7; /* light orange */
+  border: 1px solid #1e40af;
+  box-shadow: inset 0 0 12px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+.Book-image-upload-section:hover { transform: translateY(-3px); }
+
+.Book-image-preview {
+  width: 200px;
+  height: 230px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f1f5f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px dashed #2563eb;
+}
+.Book-preview-image { width: 100%; height: 100%; object-fit: cover; }
+.Book-upload-placeholder { color: #6b7280; text-align: center; font-size: 14px; }
+.Book-upload-icon { font-size: 36px; color: #2563eb; }
+.Book-upload-placeholder{
+  display: grid;
+  place-items: center;
+  gap: 10px;
+}
+
+.Book-upload-btn {
+  margin-top: 12px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #2563eb;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.Book-upload-btn:hover { background: #1e40af; }
+
+/* ===== RIGHT: Form Fields ===== */
+.Book-form-grid {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 300px;
+  gap: 25px;
+}
+
+/* Section Divider */
+.Book-section-line {
+  width: 100%;
+  height: 10px;
+  border-radius: 6px;
+  background: #2563eb; /* orange line */
+  margin: 0;
+}
+
+/* First Section (Title, Author, Genre) */
+.Book-form-grid-first {
+  display: flex;
+  gap: 15px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #fef3c7; /* light green */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  flex-wrap: wrap;
+  border: 1px solid #1e40af;
+}
+
+/* Second Section (Quantity, BookID, Description) */
+.Book-form-grid-second {
+  display: flex;
+  gap: 15px;
+  padding: 20px;
+  border-radius: 12px;
+  background: #fef3c7; /* light orange */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  flex-wrap: wrap;
+  border: 1px solid #f59e0b;
+}
+
+/* ===== Input Fields ===== */
+.Book-form-group {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.Book-form-group input,
+.Book-form-group textarea,
+.Book-form-group select {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+  background: #f9fafb;
+  outline: none;
+  transition: all 0.3s ease;
+}
+.Book-form-group input:focus,
+.Book-form-group textarea:focus,
+.Book-form-group select:focus {
+  border-color: #2563eb;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(37,99,235,0.2);
+}
+
+.Book-form-group label {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: #6b7280;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+.Book-form-group input:focus + label,
+.Book-form-group input:not(:placeholder-shown) + label,
+.Book-form-group textarea:focus + label,
+.Book-form-group textarea:not(:placeholder-shown) + label,
+.Book-form-group select:focus + label,
+.Book-form-group select:not([value=""]) + label {
+  top: -8px;
+  left: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #2563eb;
+  background: #fff;
+  padding: 0 4px;
+  border-radius: 4px;
+}
+
+/* ===== Motivation Box ===== */
+.Book-motivation-box {
+  padding: 18px;
+  border-left: 5px solid #1e40af;
+  background: #fef3c7; /* light orange */
+  border-radius: 12px;
+  text-align: center;
+  font-style: italic;
+  color: #065f46;
+  border: 1px solid #1e40af;
+}
+.Book-motivation-box span {
+  display: block;
+  margin-top: 6px;
+  font-weight: 600;
+  color: #065f46;
+}
+
+/* ===== Submit Button ===== */
+.Book-submitbtn {
+  margin-top: 30px;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: #2563eb; /* solid blue */
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+.Book-submitbtn:hover {
+  background: #1e40af;
+  box-shadow: 0 8px 20px rgba(37,99,235,0.3);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .Book-form-content { flex-direction: column; align-items: center; }
+  .Book-form-grid-first, .Book-form-grid-second { flex-direction: column; }
+}

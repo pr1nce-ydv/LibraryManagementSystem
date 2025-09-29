@@ -1,0 +1,142 @@
+/* Container */
+.history-container {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 20px;
+  background: #ebdddd;;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  overflow-x: auto;
+  transition: all 0.3s ease-in-out;
+  border: 1px solid blue;
+}
+
+/* Header */
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 5px solid #faa9a9;
+  border-radius: 0 0 8px 8px;
+  position: relative;
+}
+
+.history-header h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #2c3e50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color:#2f61ec;
+}
+
+/* Table Wrapper */
+.history-wrapper {
+  overflow-x: auto;
+}
+
+/* Table */
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  color: #34495e;
+}
+
+.history-table thead {
+  background: #2f61ec;
+  color: white;
+  
+}
+
+.history-table thead th {
+  padding: 14px 10px;
+  text-align: left;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.history-table tbody tr {
+  border-bottom: 1px solid #ecf0f1;
+  transition: background 0.2s ease;
+}
+
+.history-table tbody tr:hover {
+  background: #f8f9fa;
+}
+
+.history-table td {
+  padding: 12px 10px;
+  white-space: nowrap;
+}
+
+/* Status styling */
+.issued td {
+  color:saddlebrown;
+  font-weight: 500;
+}
+
+.returned td {
+  color:teal;
+  font-weight: 500;
+}
+
+/* Fine */
+.history-table td:last-child {
+  font-weight: 600;
+  color: #fe402a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .history-container {
+    padding: 15px;
+  }
+
+  .history-header h2 {
+    font-size: 1.3rem;
+  }
+
+  .history-table thead {
+    display: none;
+  }
+
+  .history-table tbody tr {
+    display: block;
+    margin-bottom: 15px;
+    border: 1px solid #ecf0f1;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    padding: 10px;
+  }
+
+  .history-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-bottom: 1px dashed #ddd;
+  }
+
+  .history-table tbody td:last-child {
+    border-bottom: none;
+  }
+
+  .history-table tbody td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #2c3e50;
+  }
+}
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
