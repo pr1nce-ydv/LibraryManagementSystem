@@ -3,6 +3,7 @@ import { FaBook, FaUser, FaCalendar, FaSearch } from 'react-icons/fa';
 import axios from 'axios';
 import '../Style/BookIssue.css'; 
 import Close from '../components/Close';
+
 function BookIssue() {
   const [studentData, setStudentData] = useState(null);
   const [bookData, setBookData] = useState(null);
@@ -31,12 +32,11 @@ function BookIssue() {
         headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
       });
       setStudentData(response.data);
-      console.log(response.data.data," student data from backend in BookIssue.jsx");
-
     } catch (error) {
       console.error('Error fetching student:', error);
     }
   };
+
   useEffect(() => {
     if (studentData) {
       setFormData((prev) => ({
@@ -44,78 +44,70 @@ function BookIssue() {
         studentName: studentData.Name || "",
         semester: studentData.Semester || "",
         branch: studentData.Branch || "",
-
       }));
-      console.log(studentData.Name,);
     }
   }, [studentData]);
 
-const searchBook = async (bookId) => {
-  try {
-    const response = await axios.get(`http://localhost:3000/books/${bookId}`, {
-      headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
-    });
-    setBookData(response.data); // agar book mil gayi to set kar denge
-  } catch (error) {
-    console.error("Error fetching book:", error);
-    setBookData(null); // agar book nahi mili to null kar do
-    alert("BOOK NOT FOUND");
-  }
-};
+  const searchBook = async (bookId) => {
+    try {
+      const response = await axios.get(`http://localhost:3000/books/${bookId}`, {
+        headers: { Authorization: `Bearer ${localStorage.getItem('token')}` }
+      });
+      setBookData(response.data);
+    } catch (error) {
+      console.error("Error fetching book:", error);
+      setBookData(null);
+      alert("BOOK NOT FOUND");
+    }
+  };
 
-useEffect(() => {
-  if (bookData) {
-    setFormData((prev) => ({
-      ...prev,
-      bookTitle: bookData.Title || "",
-      author: bookData.Author || "",
-    }));
-  } else {
-    // agar book not found to fields empty kar do
-    setFormData((prev) => ({
-      ...prev,
-      bookTitle: "",
-      author: "",
-    }));
-  }
-}, [bookData]);
-const handleSubmit = async (e) => {
-  e.preventDefault();
+  useEffect(() => {
+    if (bookData) {
+      setFormData((prev) => ({
+        ...prev,
+        bookTitle: bookData.Title || "",
+        author: bookData.Author || "",
+      }));
+    } else {
+      setFormData((prev) => ({
+        ...prev,
+        bookTitle: "",
+        author: "",
+      }));
+    }
+  }, [bookData]);
 
-  // Agar bookData null hai to stop karo
-  if (!bookData) {
-    alert("You cannot issue this book. Book not found!");
-    return;
-  }
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!bookData) {
+      alert("You cannot issue this book. Book not found!");
+      return;
+    }
 
-  try {
-    await axios.post("http://localhost:3000/Operations/BookIssue", formData, {
-      headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
-    })  ;
-    alert("Book issued successfully!");
-
-    // Reset form
-    setFormData({
-      rollNo: "",
-      studentName: "",
-      semester: "",
-      branch: "",
-      bookId: "",
-      bookTitle: "",
-      author: "",
-      issueDate: "",
-      returnDate: "",
-    });
-    setStudentData(null);
-    setBookData(null);
-  } catch (error) {
-    console.error("Error issuing book:", error);
-  }
-  
-};
+    try {
+      await axios.post("http://localhost:3000/Operations/BookIssue", formData, {
+        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+      });
+      alert("Book issued successfully!");
+      setFormData({
+        rollNo: "",
+        studentName: "",
+        semester: "",
+        branch: "",
+        bookId: "",
+        bookTitle: "",
+        author: "",
+        issueDate: "",
+        returnDate: "",
+      });
+      setStudentData(null);
+      setBookData(null);
+    } catch (error) {
+      console.error("Error issuing book:", error);
+    }
+  };
 
   return (
-
     <div className="book-issue-container">
       <div className="book-issue-card">
         <h1>
@@ -124,7 +116,7 @@ const handleSubmit = async (e) => {
         </h1>
 
         <form onSubmit={handleSubmit}>
-          {/* Student Details Section */}
+          {/* Student Details */}
           <div className="form-section">
             <h2><FaUser /> Student Details</h2>
             <div className="search-bar">
@@ -132,7 +124,7 @@ const handleSubmit = async (e) => {
                 type="text"
                 placeholder="Enter Roll Number"
                 value={formData.rollNo || ""}
-                onChange={(e) => handleChange(e)}
+                onChange={handleChange}
                 name="rollNo"
               />
               <button type="button" onClick={() => searchStudent(formData.rollNo)}>
@@ -142,40 +134,42 @@ const handleSubmit = async (e) => {
 
             <div className="forms-grid">
               <div className="input-group">
-                <label>Student Name</label>
                 <input
                   type="text"
                   name="studentName"
+                  placeholder=" "
                   value={formData.studentName || ""}
                   onChange={handleChange}
                   required
-
                 />
+                <label>Student Name</label>
               </div>
               <div className="input-group">
-                <label>Semester</label>
                 <input
                   type="text"
                   name="semester"
+                  placeholder=" "
                   value={formData.semester || ""}
                   onChange={handleChange}
                   required
                 />
+                <label>Semester</label>
               </div>
               <div className="input-group">
-                <label>Branch</label>
                 <input
                   type="text"
                   name="branch"
+                  placeholder=" "
                   value={formData.branch || ""}
                   onChange={handleChange}
                   required
                 />
+                <label>Branch</label>
               </div>
             </div>
           </div>
 
-          {/* Book Details Section */}
+          {/* Book Details */}
           <div className="form-section">
             <h2><FaBook /> Book Details</h2>
             <div className="search-bar">
@@ -183,7 +177,7 @@ const handleSubmit = async (e) => {
                 type="text"
                 placeholder="Enter Book ID"
                 value={formData.bookId || ""}
-                onChange={(e) => handleChange(e)}
+                onChange={handleChange}
                 name="bookId"
               />
               <button type="button" onClick={() => searchBook(formData.bookId)}>
@@ -193,49 +187,49 @@ const handleSubmit = async (e) => {
 
             <div className="form-grid">
               <div className="input-group">
-                <label>Book Title</label>
                 <input
                   type="text"
                   name="bookTitle"
+                  placeholder=" "
                   value={formData.bookTitle || ""}
                   onChange={handleChange}
                   required
                 />
+                <label>Book Title</label>
               </div>
-
               <div className="input-group">
-                <label>Author</label>
                 <input
                   type="text"
                   name="author"
+                  placeholder=" "
                   value={formData.author || ""}
                   onChange={handleChange}
                   required
                 />
+                <label>Author</label>
               </div>
             </div>
           </div>
 
-          {/* Issue Details Section */}
+          {/* Issue Details */}
           <div className="form-section">
             <h2><FaCalendar /> Issue Details</h2>
             <div className="form-grid">
               <div className="input-group">
-                <label>Return Date</label>
                 <input
                   type="date"
                   name="returnDate"
+                  placeholder=" "
                   value={formData.returnDate || ""}
                   onChange={handleChange}
                   required
                 />
+                <label>Return Date</label>
               </div>
             </div>
           </div>
 
-          <button type="submit" className="submit-btn">
-            Issue Book
-          </button>
+          <button type="submit" className="submit-btn">Issue Book</button>
         </form>
       </div>
     </div>

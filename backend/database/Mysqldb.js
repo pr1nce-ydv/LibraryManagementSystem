@@ -1,24 +1,28 @@
-const { createConnection } = require('mysql2');
+const mysql = require('mysql2');
 
-const connection = createConnection({
+// ✅ Use createPool instead of createConnection
+const connection = mysql.createPool({
     host: "localhost",
     user: "root",
     password: "",
-    database: "library"
+    database: "library",
+    waitForConnections: true,
+    connectionLimit: 10,
+    queueLimit: 0
 });
 
+// ✅ Optional (for initial testing)
 const dbconnection = () => {
-    connection.connect((error) => {
+    connection.getConnection((error, conn) => {
         if (error) {
-            console.log(error, "Error in the Connection");
+            console.log("❌ Error in the Connection:", error);
         } else {
-            console.log("database connected");
+            console.log("✅ Database connected");
+            conn.release(); // release the test connection
         }
     });
-    return connection;
-}
+};
 
-// Export both the connection and the connection function
 module.exports = {
     connection,
     dbconnection
